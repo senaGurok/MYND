@@ -1,0 +1,197 @@
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Critical for custom scrolling */
+  background-color: #030304; /* Deepest Void */
+  font-family: var(--font-sans);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === GLASS OS UTILITIES === */
+.glass-panel {
+  background: rgba(20, 20, 25, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* NOISE TEXTURE OVERLAY */
+.noise-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
+
+/* === SCROLLBARS (INVISIBLE BUT FUNCTIONAL) === */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* SAFE AREA UTILS */
+.pt-safe { padding-top: max(12px, var(--sat)); }
+.pb-safe { padding-bottom: max(12px, var(--sab)); }
+
+/* TYPOGRAPHY UTILS */
+.prose p { margin-bottom: 0.8em; line-height: 1.7; opacity: 0.9; }
+.prose code { font-family: var(--font-mono) !important; }
+
+/* === ADVANCED BADGE EFFECTS (FULL SUITE) === */
+
+/* MATRIX STYLE */
+.badge-matrix {
+  background-color: #000;
+  border: 1px solid #0f0;
+  color: #0f0;
+  font-family: var(--font-mono);
+  box-shadow: 0 0 5px #0f0;
+  text-shadow: 0 0 5px #0f0;
+}
+
+/* GLITCH HEAVY */
+.badge-glitch-heavy {
+  background: #000;
+  border: 1px solid red;
+  color: red;
+  animation: glitch-skew 0.3s infinite;
+  box-shadow: 2px 0 0 rgba(0,255,255,0.5), -2px 0 0 rgba(255,0,255,0.5);
+}
+
+/* HOLOGRAPHIC */
+.badge-holographic {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #e0f2fe;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+  backdrop-filter: blur(4px);
+  position: relative;
+  overflow: hidden;
+}
+.badge-holographic::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  animation: shimmer 3s infinite linear;
+}
+
+/* COSMIC VOID */
+.badge-cosmic-void {
+  background: #000;
+  color: #a1a1aa;
+  border: 1px solid #52525b;
+  box-shadow: inset 0 0 20px rgba(0,0,0,1);
+  animation: cosmic-pulse 4s infinite ease-in-out;
+}
+
+/* LIQUID */
+.badge-liquid {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  animation: shimmer 3s infinite ease-in-out;
+  box-shadow: 0 0 10px rgba(6,182,212,0.4);
+}
+
+/* INFERNO */
+.badge-inferno {
+  background: linear-gradient(to top, #7f1d1d, #b91c1c);
+  color: #fca5a5;
+  border: 1px solid #ef4444;
+  box-shadow: 0 0 10px #ef4444, inset 0 -5px 10px rgba(0,0,0,0.5);
+}
+
+/* QUANTUM */
+.badge-quantum {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid #8b5cf6;
+  color: #ddd6fe;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+  animation: pulse 2s infinite;
+}
+
+/* CYBER */
+.badge-cyber {
+  background-color: #000;
+  color: #0ff;
+  border: 1px solid #0ff;
+  box-shadow: 0 0 5px #0ff;
+  font-family: monospace;
+}
+
+/* NEBULA */
+.badge-nebula {
+  background: linear-gradient(45deg, #3b0764, #1e1b4b);
+  border: 1px solid #a855f7;
+  color: #e9d5ff;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+/* RADIOACTIVE */
+.badge-radioactive {
+  background: #000;
+  color: #a3e635;
+  border: 1px solid #65a30d;
+  box-shadow: 0 0 10px #65a30d;
+  animation: pulse 1s infinite;
+}
+
+/* HYPER GLITCH */
+.badge-hyper-glitch {
+  background: #fff;
+  color: #000;
+  font-weight: 900;
+  border: 2px solid #000;
+  animation: glitch-skew 0.1s infinite;
+  text-transform: uppercase;
+}
+
+/* GLASS SHARDS */
+.badge-glass-shards {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  backdrop-filter: blur(10px);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+
+/* MIDNIGHT OIL */
+.badge-midnight-oil {
+  background: linear-gradient(to bottom, #0f172a, #020617);
+  border: 1px solid #1e293b;
+  color: #38bdf8;
+  box-shadow: inset 0 0 15px #0284c7;
+}

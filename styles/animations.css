@@ -1,0 +1,168 @@
+
+/* === ANIMATIONS === */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* TEXT SHIMMER (LIQUID GOLD/METAL EFFECT) */
+@keyframes text-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-text-shimmer {
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* NEBULA DRIFT (Deep Space Mask) */
+@keyframes nebula-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-nebula-drift {
+  background-size: 300% 300%;
+  animation: nebula-drift 12s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ORBITAL GLOW (Soft Ring Pulse) */
+@keyframes orbital-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(255,255,255,0.05); }
+  50% { box-shadow: 0 0 15px rgba(6,182,212,0.15); }
+}
+.animate-orbital-glow {
+  animation: orbital-glow 4s ease-in-out infinite;
+}
+
+/* BREATHING GLOW */
+@keyframes breathing-glow {
+  0%, 100% { opacity: 0.05; transform: scale(0.95); }
+  50% { opacity: 0.02; transform: scale(1.05); }
+}
+.animate-breathing-glow {
+  animation: breathing-glow 12s ease-in-out infinite;
+}
+
+/* GOD MODE BREATH */
+@keyframes god-breath {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(239,68,68,0.1)); opacity: 0.95; }
+  50% { filter: drop-shadow(0 0 10px rgba(239,68,68,0.4)); opacity: 1; }
+}
+.animate-god-breath {
+  animation: god-breath 5s ease-in-out infinite;
+}
+
+/* BEACON (Slow Warning Pulse) */
+@keyframes beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.98); }
+}
+.animate-beacon {
+  animation: beacon 4s ease-in-out infinite;
+}
+
+/* --- KINETIC CONSTRUCTS --- */
+@keyframes draw-stroke {
+  0% { stroke-dashoffset: 1000; opacity: 0.4; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -1000; opacity: 0.4; }
+}
+.animate-draw-stroke {
+  stroke-dasharray: 1000; 
+  animation: draw-stroke 18s linear infinite; 
+}
+
+@keyframes reactor-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-reactor-spin {
+  animation: reactor-spin 60s linear infinite;
+}
+
+@keyframes voltage-flicker {
+  0%, 100% { opacity: 0.1; }
+  5% { opacity: 0.4; }
+  10% { opacity: 0.1; }
+  15% { opacity: 0.6; }
+  55% { opacity: 0.3; }
+  60% { opacity: 0.1; }
+}
+.animate-voltage-flicker {
+  animation: voltage-flicker 4s infinite;
+}
+
+/* === BUBBLE ANIMATIONS === */
+
+/* LIQUID PULSE */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* TEXT MARQUEE */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 15s linear infinite;
+}
+
+/* === NEW BADGE ANIMATIONS === */
+
+/* SHIMMER (Golden) */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-shimmer {
+  background-size: 200% 200%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* GLITCH HEAVY */
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-2deg); }
+  40% { transform: skew(2deg); }
+  60% { transform: skew(0deg); }
+  80% { transform: skew(1deg); }
+  100% { transform: skew(0deg); }
+}
+.animate-glitch-skew {
+  animation: glitch-skew 0.3s infinite;
+}
+
+/* COSMIC VOID PULSE */
+@keyframes cosmic-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(100,100,100,0.2), inset 0 0 20px rgba(0,0,0,0.8); }
+  50% { box-shadow: 0 0 20px rgba(200,200,200,0.4), inset 0 0 10px rgba(50,50,50,0.5); }
+}
+.animate-cosmic-pulse {
+  animation: cosmic-pulse 4s ease-in-out infinite;
+}
+
+/* MATRIX RAIN BG */
+@keyframes matrix-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+.animate-matrix-flow {
+  background-size: 20px 20px;
+  animation: matrix-flow 2s linear infinite;
+}

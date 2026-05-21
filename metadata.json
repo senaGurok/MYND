@@ -1,0 +1,9 @@
+{
+  "name": "mynd-core-v5.3-modular",
+  "description": "A highly modular, clean-architecture personal AI assistant. Features a flat-root structure, hook-based logic separation, and atomic UI components.",
+  "version": "5.3.0",
+  "architecture": "flat-modular-hooks",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
